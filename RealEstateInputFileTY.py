@@ -33,7 +33,9 @@ def getMedian(price):
     else:
         median = (price[middle - 1] + price[middle]) / 2 #if length is even
     return median
-
+def getSummary(inDict):
+    for key, summary in inDict.items():
+        print(f"{key:15s} {summary:>23,.2f}")
 def mathCalcs(value):
     value.sort()
     minimumTY = value[0] #indexes first value
@@ -53,7 +55,7 @@ def main():
     for column in csvLst: #loop through list, extract columns
         sZip = column[2]
         propertyType = column[7]
-        city = column[1]
+        city = column[1].title()
         price = float(column[8])
         if city in sCityTotalDict:
             sCityTotalDict[city] += price #checks for duplicate keys
@@ -70,18 +72,13 @@ def main():
 
     mathCalcs(fPrice) #math function that prints the calculations
     print(f"Median: {median:>31,.2f}") #print everything formatted all nice
-    print()
-    print("Summary by property type:")
-    for key, propertySummary in sTypeDict.items():
-        print(f"{key:15s} {propertySummary:>23,.2f}")
-    print()
-    print("Summary by city:")
-    for key, citySummary in sCityTotalDict.items():
-        print(f"{key.title():15s} {citySummary:>23,.2f}") #formatted and used title for proper capitalization
-    print()
-    print("Summary by zip:")
-    for key, zipSummary in sZipDict.items():
-        print(f"{key:15s} {zipSummary:>23,.2f}")
+    print("\nSummary by property type:")
+    getSummary(sTypeDict)
+    print("\nSummary by city:")
+    getSummary(sCityTotalDict)
+    print("\nSummary by zip:")
+    getSummary(sZipDict)
+
 
 
 
