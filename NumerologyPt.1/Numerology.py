@@ -1,6 +1,12 @@
 #Name: Tim Y
 #Assignment: Numerology Classes
 #There is a lot of repetitive code in here.
+''' Prof. C's recommendations:
+To put it bluntly you had a LOT of REDUNDANT code that was repeated in multiple places/functions :(
+- I strongly recommend you declare six private variables to store the computed results. This is encapsulation separating the data and the methods that operate on the data.
+- You can then put ALL your computing logic in the __init__ of the class. That way all the logic is done once when the class is loaded and you can take the performance hit to calculate the numbers while the class is being loaded in the Constructor.
+- The way you coded it you process the name more than once to get the vowels and the consonants. You also processed the date multiple times in different methods.  If you did all the numerology code in the constructor you could save execution.
+- Your "getter" methods would only need to return the pre-computed values instead of processing the name and/or dates. Making your get functions accessors only. '''
 class Numerology:
     def __init__(self, sNameTY, sDOBTY): #initialization
         self.__sNameTY = sNameTY
